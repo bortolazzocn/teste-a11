@@ -1,0 +1,2003 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fichas de Imóveis</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0"></script>
+<style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+body {
+background-color: #f9fafb;
+color: #1f2937;
+line-height: 1.5;
+display: flex;
+flex-direction: column;
+min-height: 100vh;
+}
+.min-h-screen {
+min-height: 100vh;
+}
+.bg-gray-50 {
+background-color: #f9fafb;
+}
+.bg-white {
+background-color: #ffffff;
+}
+.bg-blue-600 {
+background-color: #2563eb;
+}
+.bg-gray-100 {
+background-color: #f3f4f6;
+}
+.bg-gray-200 {
+background-color: #e5e7eb;
+}
+.bg-blue-100 {
+background-color: #dbeafe;
+}
+.bg-red-100 {
+background-color: #fee2e2;
+}
+.bg-red-500 {
+background-color: #ef4444;
+}
+.bg-green-600 {
+background-color: #16a34a;
+}
+.bg-black {
+background-color: #000000;
+}
+.text-white {
+color: #ffffff;
+}
+.text-gray-600 {
+color: #4b5563;
+}
+.text-gray-700 {
+color: #374151;
+}
+.text-gray-800 {
+color: #1f2937;
+}
+.text-blue-600 {
+color: #2563eb;
+}
+.text-blue-800 {
+color: #1d4ed8;
+}
+.text-red-600 {
+color: #dc2626;
+}
+.text-sm {
+font-size: 0.875rem;
+}
+.text-lg {
+font-size: 1.125rem;
+}
+.text-xl {
+font-size: 1.25rem;
+}
+.text-2xl {
+font-size: 1.5rem;
+}
+.font-bold {
+font-weight: 700;
+}
+.font-semibold {
+font-weight: 600;
+}
+.font-medium {
+font-weight: 500;
+}
+.font-light {
+font-weight: 300;
+}
+.shadow-sm {
+box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+.shadow-md {
+box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+.shadow-lg {
+box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+}
+.rounded-lg {
+border-radius: 0.5rem;
+}
+.rounded-xl {
+border-radius: 0.75rem;
+}
+.rounded-full {
+border-radius: 9999px;
+}
+.border {
+border-width: 1px;
+}
+.border-b {
+border-bottom-width: 1px;
+}
+.border-gray-300 {
+border-color: #d1d5db;
+}
+.border-transparent {
+border-color: transparent;
+}
+.border-dashed {
+border-style: dashed;
+}
+.p-2 {
+padding: 0.5rem;
+}
+.p-3 {
+padding: 0.75rem;
+}
+.p-4 {
+padding: 1rem;
+}
+.p-6 {
+padding: 1.5rem;
+}
+.p-8 {
+padding: 2rem;
+}
+.px-3 {
+padding-left: 0.75rem;
+padding-right: 0.75rem;
+}
+.px-4 {
+padding-left: 1rem;
+padding-right: 1rem;
+}
+.py-1 {
+padding-top: 0.25rem;
+padding-bottom: 0.25rem;
+}
+.py-2 {
+padding-top: 0.5rem;
+padding-bottom: 0.5rem;
+}
+.py-3 {
+padding-top: 0.75rem;
+padding-bottom: 0.75rem;
+}
+.py-4 {
+padding-top: 1rem;
+padding-bottom: 1rem;
+}
+.py-6 {
+padding-top: 1.5rem;
+padding-bottom: 1.5rem;
+}
+.py-8 {
+padding-top: 2rem;
+padding-bottom: 2rem;
+}
+.py-12 {
+padding-top: 3rem;
+padding-bottom: 3rem;
+}
+.mb-2 {
+margin-bottom: 0.5rem;
+}
+.mb-3 {
+margin-bottom: 0.75rem;
+}
+.mb-4 {
+margin-bottom: 1rem;
+}
+.mb-6 {
+margin-bottom: 1.5rem;
+}
+.mb-8 {
+margin-bottom: 2rem;
+}
+.mt-4 {
+margin-top: 1rem;
+}
+.mt-6 {
+margin-top: 1.5rem;
+}
+.mr-1 {
+margin-right: 0.25rem;
+}
+.mr-2 {
+margin-right: 0.5rem;
+}
+.gap-2 {
+gap: 0.5rem;
+}
+.gap-4 {
+gap: 1rem;
+}
+.gap-6 {
+gap: 1.5rem;
+}
+.w-full {
+width: 100%;
+}
+.w-6 {
+width: 1.5rem;
+}
+.w-24 {
+width: 6rem;
+}
+.h-6 {
+height: 1.5rem;
+}
+.h-24 {
+height: 6rem;
+}
+.h-32 {
+height: 8rem;
+}
+.h-48 {
+height: 12rem;
+}
+.h-64 {
+height: 16rem;
+}
+.h-96 {
+height: 24rem;
+}
+.flex {
+display: flex;
+}
+.inline-flex {
+display: inline-flex;
+}
+.grid {
+display: grid;
+}
+.grid-cols-2 {
+grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.grid-cols-3 {
+grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.grid-cols-4 {
+grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.flex-col {
+flex-direction: column;
+}
+.flex-wrap {
+flex-wrap: wrap;
+}
+.items-center {
+align-items: center;
+}
+.justify-center {
+justify-content: center;
+}
+.justify-between {
+justify-content: space-between;
+}
+.relative {
+position: relative;
+}
+.absolute {
+position: absolute;
+}
+.top-4 {
+top: 1rem;
+}
+.top-6 {
+top: 1.5rem;
+}
+.right-4 {
+right: 1rem;
+}
+.right-6 {
+right: 1.5rem;
+}
+.-top-2 {
+top: -0.5rem;
+}
+.-right-2 {
+right: -0.5rem;
+}
+.left-0 {
+left: 0;
+}
+.right-0 {
+right: 0;
+}
+.bottom-0 {
+bottom: 0;
+}
+.top-0 {
+top: 0;
+}
+.overflow-hidden {
+overflow: hidden;
+}
+.object-cover {
+object-fit: cover;
+}
+.focus\:ring-2:focus {
+box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.5);
+}
+.focus\:ring-blue-500:focus {
+box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.5);
+}
+.focus\:border-transparent:focus {
+border-color: transparent;
+}
+.hover\:bg-blue-700:hover {
+background-color: #1d4ed8;
+}
+.hover\:bg-gray-200:hover {
+background-color: #e5e7eb;
+}
+.hover\:bg-gray-300:hover {
+background-color: #d1d5db;
+}
+.hover\:bg-gray-50:hover {
+background-color: #f9fafb;
+}
+.hover\:bg-red-600:hover {
+background-color: #dc2626;
+}
+.hover\:bg-green-700:hover {
+background-color: #15803d;
+}
+.hover\:bg-black:hover {
+background-color: #1a1a1a;
+}
+.hover\:text-blue-800:hover {
+color: #1d4ed8;
+}
+.hover\:text-gray-800:hover {
+color: #1f2937;
+}
+.max-w-4xl {
+max-width: 56rem;
+}
+.mx-auto {
+margin-left: auto;
+margin-right: auto;
+}
+.leading-relaxed {
+line-height: 1.625;
+}
+.hidden {
+display: none;
+}
+@media (min-width: 768px) {
+.md\:grid-cols-2 {
+grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.md\:grid-cols-3 {
+grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.md\:grid-cols-4 {
+grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.md\:h-48 {
+height: 12rem;
+}
+.md\:h-96 {
+height: 24rem;
+}
+}
+/* Estilos adicionais para melhorar o visual */
+.btn {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+white-space: nowrap;
+border-radius: 0.5rem;
+font-size: 0.875rem;
+font-weight: 500;
+transition: all 0.15s ease-in-out;
+cursor: pointer;
+border: none;
+}
+.btn-icon {
+width: 1.25rem;
+height: 1.25rem;
+margin-right: 0.5rem;
+}
+.card {
+background-color: #fff;
+border-radius: 0.75rem;
+box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+overflow: hidden;
+transition: transform 0.2s, box-shadow 0.2s;
+}
+.card:hover {
+transform: translateY(-2px);
+box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+.form-input {
+width: 100%;
+padding: 0.75rem 1rem;
+border: 1px solid #d1d5db;
+border-radius: 0.5rem;
+font-size: 0.875rem;
+transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+.form-input:focus {
+outline: none;
+border-color: #3b82f6;
+box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+.feature-tag {
+display: inline-flex;
+align-items: center;
+background-color: #dbeafe;
+color: #1d4ed8;
+padding: 0.25rem 0.75rem;
+border-radius: 9999px;
+font-size: 0.875rem;
+font-weight: 500;
+}
+.feature-tag button {
+background: none;
+border: none;
+color: #1d4ed8;
+margin-left: 0.5rem;
+cursor: pointer;
+font-size: 1rem;
+line-height: 1;
+}
+.feature-tag button:hover {
+color: #1e40af;
+}
+.upload-area {
+border: 2px dashed #d1d5db;
+border-radius: 0.5rem;
+padding: 2rem;
+text-align: center;
+background-color: #f9fafb;
+cursor: pointer;
+transition: all 0.2s;
+}
+.upload-area:hover {
+border-color: #3b82f6;
+background-color: #f0f9ff;
+}
+.upload-area.dragover {
+border-color: #3b82f6;
+background-color: #dbeafe;
+}
+.upload-icon {
+font-size: 3rem;
+color: #9ca3af;
+margin-bottom: 1rem;
+}
+.upload-text {
+color: #6b7280;
+margin-bottom: 0.5rem;
+}
+.upload-subtext {
+color: #9ca3af;
+font-size: 0.875rem;
+}
+.progress-container {
+margin-top: 1rem;
+display: none;
+}
+.progress-bar {
+width: 100%;
+height: 8px;
+background-color: #e5e7eb;
+border-radius: 4px;
+overflow: hidden;
+}
+.progress-fill {
+height: 100%;
+background-color: #3b82f6;
+transition: width 0.3s ease;
+}
+.progress-text {
+margin-top: 0.5rem;
+font-size: 0.875rem;
+color: #6b7280;
+}
+.image-preview-container {
+position: relative;
+border-radius: 0.5rem;
+overflow: hidden;
+background-color: #f3f4f6;
+}
+.image-preview-container img {
+width: 100%;
+height: 150px;
+object-fit: cover;
+}
+.image-remove-btn {
+position: absolute;
+top: 0.5rem;
+right: 0.5rem;
+background-color: #ef4444;
+color: white;
+border: none;
+border-radius: 50%;
+width: 2rem;
+height: 2rem;
+display: flex;
+align-items: center;
+justify-content: center;
+cursor: pointer;
+transition: background-color 0.2s;
+}
+.image-remove-btn:hover {
+background-color: #dc2626;
+}
+.image-name {
+position: absolute;
+bottom: 0;
+left: 0;
+right: 0;
+background-color: rgba(0, 0, 0, 0.7);
+color: white;
+padding: 0.5rem;
+font-size: 0.75rem;
+text-align: center;
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+}
+.property-detail-icon {
+width: 2rem;
+height: 2rem;
+margin: 0 auto 0.5rem;
+color: #2563eb;
+}
+.property-detail-value {
+font-size: 1.5rem;
+font-weight: 700;
+margin-bottom: 0.25rem;
+}
+.property-detail-label {
+font-size: 0.875rem;
+color: #6b7280;
+}
+.empty-state {
+text-align: center;
+padding: 3rem 1rem;
+}
+.empty-state-icon {
+width: 4rem;
+height: 4rem;
+margin: 0 auto 1rem;
+color: #9ca3af;
+}
+/* Estilos específicos para a ficha do imóvel no celular */
+.property-sheet {
+background-color: #fff;
+border-radius: 1rem 1rem 0 0;
+overflow: hidden;
+box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
+max-width: 100%;
+margin: 0 auto;
+}
+.property-sheet-header {
+position: sticky;
+top: 0;
+background-color: #fff;
+z-index: 10;
+padding: 1rem;
+border-bottom: 1px solid #f3f4f6;
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+.property-sheet-title {
+font-size: 1.25rem;
+font-weight: 700;
+color: #1f2937;
+}
+.property-sheet-close {
+width: 2rem;
+height: 2rem;
+border-radius: 50%;
+background-color: #f3f4f6;
+display: flex;
+align-items: center;
+justify-content: center;
+cursor: pointer;
+}
+.property-sheet-gallery {
+position: relative;
+overflow: hidden;
+}
+.property-sheet-carousel {
+position: relative;
+width: 100%;
+height: 60vw;
+max-height: 70vh;
+overflow: hidden;
+}
+.property-sheet-image-container {
+display: flex;
+transition: transform 0.5s ease;
+height: 100%;
+}
+.property-sheet-image {
+min-width: 100%;
+height: 100%;
+object-fit: cover;
+}
+.property-sheet-price {
+position: absolute;
+bottom: 1rem;
+right: 1rem;
+background-color: #2563eb;
+color: white;
+padding: 0.5rem 1rem;
+border-radius: 2rem;
+font-weight: 700;
+font-size: 1.125rem;
+box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+z-index: 5;
+}
+.property-sheet-nav {
+position: absolute;
+top: 0;
+left: 0;
+right: 0;
+bottom: 0;
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 0 1rem;
+pointer-events: none;
+}
+.property-sheet-nav-btn {
+width: 2.5rem;
+height: 2.5rem;
+border-radius: 50%;
+background-color: rgba(0, 0, 0, 0.3);
+color: white;
+display: flex;
+align-items: center;
+justify-content: center;
+cursor: pointer;
+pointer-events: all;
+transition: background-color 0.2s;
+border: none;
+outline: none;
+box-shadow: none;
+}
+.property-sheet-nav-btn:hover {
+background-color: rgba(0, 0, 0, 0.5);
+}
+.property-sheet-nav-btn:focus {
+outline: none;
+box-shadow: none;
+}
+.property-sheet-dots {
+position: absolute;
+bottom: 1rem;
+left: 0;
+right: 0;
+display: flex;
+justify-content: center;
+gap: 0.5rem;
+z-index: 5;
+}
+.property-sheet-dot {
+width: 0.5rem;
+height: 0.5rem;
+border-radius: 50%;
+background-color: rgba(255, 255, 255, 0.5);
+cursor: pointer;
+transition: background-color 0.2s, width 0.2s;
+}
+.property-sheet-dot.active {
+width: 1.5rem;
+border-radius: 0.25rem;
+background-color: white;
+}
+.property-sheet-content {
+padding: 1.5rem;
+}
+.property-sheet-property-title {
+font-size: 1.5rem;
+font-weight: 700;
+margin-bottom: 0.5rem;
+color: #1f2937;
+}
+.property-sheet-address {
+display: flex;
+align-items: center;
+color: #6b7280;
+margin-bottom: 1.5rem;
+}
+.property-sheet-details {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 1rem;
+margin-bottom: 1.5rem;
+}
+.property-sheet-detail {
+text-align: center;
+padding: 1rem;
+background-color: #f9fafb;
+border-radius: 0.5rem;
+}
+.property-sheet-detail-icon {
+width: 1.75rem;
+height: 1.75rem;
+margin: 0 auto 0.5rem;
+color: #2563eb;
+}
+.property-sheet-detail-value {
+font-size: 1.25rem;
+font-weight: 700;
+margin-bottom: 0.25rem;
+}
+.property-sheet-detail-label {
+font-size: 0.75rem;
+color: #6b7280;
+}
+.property-sheet-section {
+margin-bottom: 1.5rem;
+}
+.property-sheet-section-title {
+font-size: 1.125rem;
+font-weight: 600;
+margin-bottom: 0.75rem;
+color: #1f2937;
+}
+.property-sheet-description {
+color: #4b5563;
+line-height: 1.6;
+}
+.property-sheet-features {
+display: flex;
+flex-wrap: wrap;
+gap: 0.5rem;
+}
+.property-sheet-feature {
+background-color: #dbeafe;
+color: #1d4ed8;
+padding: 0.5rem 1rem;
+border-radius: 2rem;
+font-size: 0.875rem;
+font-weight: 500;
+}
+.property-sheet-actions {
+display: flex;
+flex-direction: column;
+gap: 0.75rem;
+margin-top: 1rem;
+}
+.property-sheet-action {
+width: 100%;
+padding: 0.875rem;
+border-radius: 0.5rem;
+font-weight: 600;
+display: flex;
+align-items: center;
+justify-content: center;
+cursor: pointer;
+transition: all 0.2s;
+border: none;
+}
+.property-sheet-action-icon {
+margin-right: 0.5rem;
+}
+.property-sheet-action-primary {
+background-color: #000000;
+color: white;
+padding: 1rem;
+font-size: 1.125rem;
+font-weight: 300;
+box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2), 0 2px 4px -1px rgba(0, 0, 0, 0.1);
+}
+.property-sheet-action-primary:hover {
+background-color: #1a1a1a;
+box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2), 0 4px 6px -2px rgba(0, 0, 0, 0.15);
+}
+.property-sheet-action-secondary {
+background-color: #2563eb;
+color: white;
+padding: 0.75rem;
+max-width: 60%;
+margin: 0 auto;
+}
+.property-sheet-action-secondary:hover {
+background-color: #1d4ed8;
+}
+.property-sheet-thumbnails {
+display: flex;
+gap: 0.5rem;
+padding: 0 1.5rem;
+overflow-x: auto;
+margin-bottom: 1rem;
+-webkit-overflow-scrolling: touch;
+scrollbar-width: none; /* Firefox */
+}
+.property-sheet-thumbnails::-webkit-scrollbar {
+display: none; /* Chrome, Safari, Edge */
+}
+.property-sheet-thumbnail {
+flex-shrink: 0;
+width: 5rem;
+height: 5rem;
+border-radius: 0.5rem;
+overflow: hidden;
+opacity: 0.7;
+transition: opacity 0.2s;
+}
+.property-sheet-thumbnail.active {
+opacity: 1;
+border: 2px solid #2563eb;
+}
+.property-sheet-thumbnail img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+}
+@media (min-width: 768px) {
+.property-sheet-details {
+grid-template-columns: repeat(4, 1fr);
+}
+}
+@media (max-width: 767px) {
+.property-sheet-details {
+grid-template-columns: repeat(2, 1fr);
+}
+.property-sheet-gallery {
+height: 60vw;
+}
+}
+/* Adicionar espaçamento entre a galeria e as miniaturas */
+.property-sheet-gallery {
+  margin-bottom: 1rem !important;
+}
+
+/* Garantir espaçamento consistente em ambos os modos */
+.property-sheet-thumbnails {
+  margin-bottom: 1rem !important;
+}
+
+/* Estilos para o modo compartilhado */
+.shared-view .property-sheet-header {
+  display: none !important;
+}
+.shared-view .property-sheet {
+  border-radius: 0;
+  max-height: 100vh;
+  overflow-y: auto;
+}
+
+/* Garantir altura consistente em ambos os modos */
+.property-sheet-gallery {
+  height: 60vw !important;
+}
+.property-sheet-carousel {
+  height: 60vw !important;
+  max-height: 70vh !important;
+}
+
+@media (min-width: 768px) {
+  /* Em desktops, manter altura fixa */
+  .property-sheet-gallery {
+    height: 400px !important;
+  }
+  .property-sheet-carousel {
+    height: 400px !important;
+    max-height: 70vh !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .property-sheet-gallery {
+    height: 60vw !important;
+  }
+  .property-sheet-carousel {
+    height: 60vw !important;
+    max-height: 70vh !important;
+  }
+}
+/* Estilo para a página de não encontrado */
+#not-found-view {
+position: fixed;
+top: 0;
+left: 0;
+right: 0;
+bottom: 0;
+z-index: 9999;
+background-color: #f9fafb;
+}
+
+/* Estilo para o rodapé */
+.footer {
+  text-align: center;
+  padding: 1rem 0;
+  margin-top: auto;
+}
+
+.footer-text {
+  color: #9ca3af; /* cor cinza claro */
+  font-size: 0.875rem;
+}
+
+.footer-text span {
+  font-weight: 600; /* @ASTRARENTS em negrito */
+}
+
+/* Remover sublinhado do botão */
+.property-sheet-action-primary,
+.property-sheet-action-primary:link,
+.property-sheet-action-primary:visited,
+.property-sheet-action-primary:hover,
+.property-sheet-action-primary:active,
+.property-sheet-action-primary:focus {
+  text-decoration: none !important;
+}
+</style>
+</head>
+<body>
+<div id="app">
+<!-- Lista de Imóveis -->
+<div id="list-view" class="min-h-screen bg-gray-50">
+<header class="bg-white shadow-sm border-b">
+<div class="max-w-4xl mx-auto px-4 py-4 flex justify-between items-center">
+<h1 class="text-2xl font-bold text-gray-800">Meus Imóveis</h1>
+<button id="new-property-btn" class="btn bg-blue-600 text-white px-4 py-2 hover:bg-blue-700">
+<i class="fas fa-plus btn-icon"></i>
+Novo Imóvel
+</button>
+</div>
+</header>
+<main class="max-w-4xl mx-auto px-4 py-8">
+<div id="empty-state" class="empty-state hidden">
+<div class="empty-state-icon">
+<i class="fas fa-camera fa-3x"></i>
+</div>
+<h3 class="text-xl font-medium text-gray-600 mb-2">Nenhum imóvel cadastrado</h3>
+<p class="text-gray-500 mb-6">Comece criando sua primeira ficha de imóvel</p>
+<button id="create-first-property-btn" class="btn bg-blue-600 text-white px-6 py-3 hover:bg-blue-700">
+Cadastrar Primeiro Imóvel
+</button>
+</div>
+<div id="properties-grid" class="grid gap-6 md:grid-cols-2">
+<!-- Os imóveis serão inseridos aqui via JavaScript -->
+</div>
+</main>
+</div>
+<!-- Formulário de Criação -->
+<div id="create-view" class="min-h-screen bg-gray-50 hidden">
+<header class="bg-white shadow-sm border-b">
+<div class="max-w-4xl mx-auto px-4 py-4 flex justify-between items-center">
+<h1 class="text-2xl font-bold text-gray-800">Novo Imóvel</h1>
+<button id="back-to-list-btn" class="text-gray-600 hover:text-gray-800">
+Voltar
+</button>
+</div>
+</header>
+<main class="max-w-4xl mx-auto px-4 py-8">
+<div class="bg-white rounded-xl shadow-md p-6">
+<div class="grid gap-6">
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-2">
+Título do Imóvel *
+</label>
+<input
+type="text"
+id="form-title"
+class="form-input"
+placeholder="Ex: Apartamento 3 dormitórios - Vila Madalena"
+/>
+</div>
+<div class="grid md:grid-cols-2 gap-4">
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-2">
+Preço *
+</label>
+<input
+type="text"
+id="form-price"
+class="form-input"
+placeholder="R$ 850.000"
+/>
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-2">
+Área (m²)
+</label>
+<input
+type="number"
+id="form-area"
+class="form-input"
+placeholder="95"
+/>
+</div>
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-2">
+Endereço
+</label>
+<input
+type="text"
+id="form-address"
+class="form-input"
+placeholder="Rua Harmonia, 123 - Vila Madalena, São Paulo"
+/>
+</div>
+<div class="grid grid-cols-3 gap-4">
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-2">
+Dormitórios
+</label>
+<input
+type="number"
+id="form-bedrooms"
+class="form-input"
+placeholder="3"
+/>
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-2">
+Banheiros
+</label>
+<input
+type="number"
+id="form-bathrooms"
+class="form-input"
+placeholder="2"
+/>
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-2">
+Vagas
+</label>
+<input
+type="number"
+id="form-parking"
+class="form-input"
+placeholder="1"
+/>
+</div>
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-2">
+Descrição
+</label>
+<textarea
+id="form-description"
+rows="4"
+class="form-input"
+placeholder="Descreva as características do imóvel..."
+></textarea>
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-2">
+Características
+</label>
+<div class="flex gap-2 mb-2">
+<input
+type="text"
+id="form-new-feature"
+class="form-input flex-1"
+placeholder="Ex: Varanda, Piscina, Portaria 24h..."
+/>
+<button
+id="add-feature-btn"
+class="btn bg-blue-600 text-white px-4 py-2 hover:bg-blue-700"
+>
+<i class="fas fa-plus"></i>
+</button>
+</div>
+<div id="features-list" class="flex flex-wrap gap-2">
+<!-- As características serão inseridas aqui via JavaScript -->
+</div>
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-2">
+Fotos
+</label>
+<div id="upload-area" class="upload-area">
+<i class="fas fa-cloud-upload-alt upload-icon"></i>
+<p class="upload-text">Arraste as imagens aqui ou clique para selecionar</p>
+<p class="upload-subtext">Suporta JPG, PNG, GIF (máx. 5MB por imagem)</p>
+<input
+type="file"
+id="form-images-upload"
+multiple
+accept="image/*"
+style="display: none;"
+/>
+</div>
+<div id="progress-container" class="progress-container">
+<div class="progress-bar">
+<div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+</div>
+<p id="progress-text" class="progress-text">Enviando 0 de 0 imagens...</p>
+</div>
+<div id="images-grid" class="grid grid-cols-2 md:grid-cols-3 gap-4 mt-4">
+<!-- As imagens serão inseridas aqui via JavaScript -->
+</div>
+</div>
+<div class="flex gap-4 pt-6 border-t">
+<button
+id="cancel-btn"
+class="btn flex-1 bg-gray-200 text-gray-800 py-3 hover:bg-gray-300"
+>
+Cancelar
+</button>
+<button
+id="save-property-btn"
+class="btn flex-1 bg-blue-600 text-white py-3 hover:bg-blue-700"
+>
+Salvar Imóvel
+</button>
+</div>
+</div>
+</main>
+</div>
+<!-- Visualização da Ficha do Imóvel (Versão Mobile) -->
+<div id="view-view" class="min-h-screen bg-gray-50 hidden">
+<div class="property-sheet">
+<div class="property-sheet-header">
+<div class="property-sheet-title">Ficha do Imóvel</div>
+<div class="property-sheet-close" onclick="handleCloseClick()">
+<i class="fas fa-times"></i>
+</div>
+</div>
+<div class="property-sheet-gallery">
+<div class="property-sheet-carousel">
+<div id="property-image-container" class="property-sheet-image-container">
+<!-- As imagens serão inseridas aqui via JavaScript -->
+</div>
+<div id="property-price-badge" class="property-sheet-price"></div>
+<div class="property-sheet-nav">
+<button id="prev-btn" class="property-sheet-nav-btn">
+<i class="fas fa-chevron-left"></i>
+</button>
+<button id="next-btn" class="property-sheet-nav-btn">
+<i class="fas fa-chevron-right"></i>
+</button>
+</div>
+<div id="property-dots" class="property-sheet-dots">
+<!-- Os indicadores serão inseridos aqui via JavaScript -->
+</div>
+</div>
+</div>
+<div id="property-thumbnails" class="property-sheet-thumbnails">
+<!-- As miniaturas serão inseridas aqui via JavaScript -->
+</div>
+<div class="property-sheet-content">
+<h1 id="property-title" class="property-sheet-property-title"></h1>
+<div id="property-address" class="property-sheet-address hidden">
+<i class="fas fa-map-marker-alt mr-2"></i>
+<span></span>
+</div>
+<div id="property-details" class="property-sheet-details">
+<!-- Os detalhes serão inseridos aqui via JavaScript -->
+</div>
+<div id="property-description" class="property-sheet-section hidden">
+<h3 class="property-sheet-section-title">Descrição</h3>
+<p class="property-sheet-description"></p>
+</div>
+<div id="property-features" class="property-sheet-section hidden">
+<h3 class="property-sheet-section-title">Características</h3>
+<div class="property-sheet-features">
+<!-- As características serão inseridas aqui via JavaScript -->
+</div>
+</div>
+<div class="property-sheet-actions">
+<a href="http://wa.me/5491124049896" target="_blank" class="property-sheet-action property-sheet-action-primary">
+<span class="property-sheet-action-icon">😍</span>
+Tenho Interesse!
+</a>
+<button id="share-from-view-btn" class="property-sheet-action property-sheet-action-secondary">
+<i class="fas fa-share property-sheet-action-icon"></i>
+Compartilhar
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Rodapé -->
+<footer class="footer">
+  <p class="footer-text">Powered by <span>@ASTRARENTS</span></p>
+</footer>
+
+<script>
+// Configuração do Supabase
+const supabaseUrl = 'https://ipsdbztljaxrpsdnegxx.supabase.co';
+const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imlwc2RienRsamF4cnBzZG5lZ3h4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTc0NDA0NzcsImV4cCI6MjA3MzAxNjQ3N30.df_2VwC3IxkiAgbQEM3_qYA-p_MGOD5Wyna7TN2008s';
+const supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
+// Estado da aplicação
+let currentView = 'list'; // 'list', 'create', 'view', 'shared'
+let selectedProperty = null;
+let currentImageIndex = 0;
+let autoSlideInterval = null;
+let properties = []; // Agora será carregado do Supabase
+let formData = {
+title: '',
+price: '',
+address: '',
+bedrooms: '',
+bathrooms: '',
+area: '',
+parking: '',
+description: '',
+features: [],
+images: []
+};
+let uploadedImages = []; // Armazena as imagens já carregadas
+// Função para verificar se é um link compartilhado
+function isSharedView() {
+const urlParams = new URLSearchParams(window.location.search);
+return urlParams.get('shared') === 'true';
+}
+// Função para mostrar visualização compartilhada
+function showSharedView(propertyId) {
+selectedProperty = properties.find(p => p.id === propertyId);
+if (!selectedProperty) {
+showPropertyNotFound();
+return;
+}
+// Esconder todas as views
+document.getElementById('list-view').classList.add('hidden');
+document.getElementById('create-view').classList.add('hidden');
+document.getElementById('view-view').classList.remove('hidden');
+// Modo compartilhado: esconder header e botões de navegação
+document.querySelector('.property-sheet-header').style.display = 'none';
+// Adicionar marcação de modo compartilhado
+document.getElementById('view-view').classList.add('shared-view');
+currentView = 'shared';
+currentImageIndex = 0;
+renderPropertyView();
+startAutoSlide();
+}
+// Função para mostrar página de imóvel não encontrado
+function showPropertyNotFound() {
+document.getElementById('list-view').classList.add('hidden');
+document.getElementById('create-view').classList.add('hidden');
+document.getElementById('view-view').classList.add('hidden');
+// Remover mensagem anterior se existir
+const existingNotFound = document.getElementById('not-found-view');
+if (existingNotFound) {
+existingNotFound.remove();
+}
+// Criar e mostrar mensagem de não encontrado
+const notFoundDiv = document.createElement('div');
+notFoundDiv.id = 'not-found-view';
+notFoundDiv.className = 'min-h-screen bg-gray-50 flex items-center justify-center p-4';
+notFoundDiv.innerHTML = `
+<div class="bg-white rounded-xl shadow-md p-8 max-w-md w-full text-center">
+<div class="text-red-500 text-5xl mb-4">
+<i class="fas fa-exclamation-triangle"></i>
+</div>
+<h1 class="text-2xl font-bold text-gray-800 mb-2">Imóvel não encontrado</h1>
+<p class="text-gray-600 mb-6">
+O imóvel que você está procurando não existe ou foi removido.
+</p>
+<p class="text-sm text-gray-500">
+Verifique se o link está correto ou entre em contato com quem compartilhou.
+</p>
+</div>
+`;
+document.body.appendChild(notFoundDiv);
+}
+// Função para carregar imóveis do Supabase
+async function loadProperties() {
+try {
+console.log('Carregando imóveis do Supabase...');
+const { data, error } = await supabase
+.from('properties')
+.select('*')
+.order('created_at', { ascending: false });
+if (error) {
+console.error('Erro ao carregar imóveis:', error);
+return;
+}
+// Processar os dados para garantir que features e images sejam arrays
+properties = data.map(property => {
+// Converter features de string para array, se necessário
+let features = [];
+if (property.features) {
+if (typeof property.features === 'string') {
+// Tenta converter de JSON, se falhar, divide por vírgula ou ponto e vírgula
+try {
+features = JSON.parse(property.features);
+} catch (e) {
+// Se não for JSON, divide por vírgula ou ponto e vírgula
+features = property.features.split(/[;,]/).map(f => f.trim()).filter(f => f);
+}
+} else if (Array.isArray(property.features)) {
+features = property.features;
+}
+}
+// Converter images de string para array, se necessário
+let images = [];
+if (property.images) {
+if (typeof property.images === 'string') {
+try {
+images = JSON.parse(property.images);
+} catch (e) {
+// Se não for JSON, assume que é uma única URL
+images = [property.images];
+}
+} else if (Array.isArray(property.images)) {
+images = property.images;
+}
+}
+return {
+...property,
+features,
+images
+};
+});
+console.log('Imóveis carregados:', properties);
+renderPropertyList();
+} catch (err) {
+console.error('Erro inesperado ao carregar imóveis:', err);
+}
+}
+// Funções de navegação
+function showListView() {
+// Se está no modo compartilhado, não permite voltar para a lista
+if (isSharedView()) {
+return;
+}
+document.getElementById('list-view').classList.remove('hidden');
+document.getElementById('create-view').classList.add('hidden');
+document.getElementById('view-view').classList.add('hidden');
+currentView = 'list';
+renderPropertyList();
+stopAutoSlide();
+}
+function showCreateView() {
+document.getElementById('list-view').classList.add('hidden');
+document.getElementById('create-view').classList.add('hidden');
+document.getElementById('view-view').classList.add('hidden');
+currentView = 'create';
+resetForm();
+stopAutoSlide();
+}
+function showView(propertyId) {
+selectedProperty = properties.find(p => p.id === propertyId);
+document.getElementById('list-view').classList.add('hidden');
+document.getElementById('create-view').classList.add('hidden');
+document.getElementById('view-view').classList.remove('hidden');
+// Se é modo compartilhado, esconder o header
+if (isSharedView()) {
+document.querySelector('.property-sheet-header').style.display = 'none';
+document.getElementById('view-view').classList.add('shared-view');
+currentView = 'shared';
+} else {
+document.querySelector('.property-sheet-header').style.display = 'flex';
+document.getElementById('view-view').classList.remove('shared-view');
+currentView = 'view';
+}
+currentImageIndex = 0;
+renderPropertyView();
+startAutoSlide();
+}
+// Função para tratar clique no botão fechar
+function handleCloseClick() {
+// No modo compartilhado, não faz nada
+if (isSharedView()) {
+return;
+}
+showListView();
+}
+// Funções do carrossel de imagens
+function startAutoSlide() {
+if (selectedProperty && selectedProperty.images && selectedProperty.images.length > 1) {
+stopAutoSlide();
+autoSlideInterval = setInterval(() => {
+nextImage();
+}, 4000); // Muda a imagem a cada 4 segundos
+}
+}
+function stopAutoSlide() {
+if (autoSlideInterval) {
+clearInterval(autoSlideInterval);
+autoSlideInterval = null;
+}
+}
+function nextImage() {
+if (!selectedProperty || !selectedProperty.images || selectedProperty.images.length <= 1) return;
+currentImageIndex = (currentImageIndex + 1) % selectedProperty.images.length;
+updateCarousel();
+}
+function prevImage() {
+if (!selectedProperty || !selectedProperty.images || selectedProperty.images.length <= 1) return;
+currentImageIndex = (currentImageIndex - 1 + selectedProperty.images.length) % selectedProperty.images.length;
+updateCarousel();
+}
+function goToImage(index) {
+if (!selectedProperty || !selectedProperty.images || selectedProperty.images.length <= 1) return;
+currentImageIndex = index;
+updateCarousel();
+restartAutoSlide();
+}
+function updateCarousel() {
+if (!selectedProperty) return;
+// Atualizar o container de imagens
+const container = document.getElementById('property-image-container');
+container.style.transform = `translateX(-${currentImageIndex * 100}%)`;
+// Atualizar os indicadores (dots)
+const dots = document.querySelectorAll('.property-sheet-dot');
+dots.forEach((dot, index) => {
+if (index === currentImageIndex) {
+dot.classList.add('active');
+} else {
+dot.classList.remove('active');
+}
+});
+// Atualizar as miniaturas
+const thumbnails = document.querySelectorAll('.property-sheet-thumbnail');
+thumbnails.forEach((thumbnail, index) => {
+if (index === currentImageIndex) {
+thumbnail.classList.add('active');
+} else {
+thumbnail.classList.remove('active');
+}
+});
+}
+function restartAutoSlide() {
+stopAutoSlide();
+startAutoSlide();
+}
+// Renderização da lista de imóveis
+function renderPropertyList() {
+const emptyState = document.getElementById('empty-state');
+const propertiesGrid = document.getElementById('properties-grid');
+if (properties.length === 0) {
+emptyState.classList.remove('hidden');
+propertiesGrid.innerHTML = '';
+return;
+}
+emptyState.classList.add('hidden');
+propertiesGrid.innerHTML = properties.map(property => `
+<div class="card">
+<div class="relative">
+<img
+src="${property.images && property.images.length > 0 ? property.images[0] : 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800'}"
+alt="${property.title}"
+class="w-full h-48 object-cover"
+/>
+<div class="absolute top-4 right-4">
+<span class="bg-blue-600 text-white px-3 py-1 rounded-full text-sm font-medium">
+${property.price}
+</span>
+</div>
+</div>
+<div class="p-6">
+<h3 class="font-semibold text-lg text-gray-800 mb-2">${property.title}</h3>
+<p class="text-gray-600 text-sm mb-4 flex items-center">
+<i class="fas fa-map-marker-alt mr-1"></i>
+${property.address || 'Endereço não informado'}
+</p>
+<div class="flex gap-4 text-sm text-gray-600 mb-4">
+${property.bedrooms ? `
+<span class="flex items-center">
+<i class="fas fa-bed mr-1"></i>
+${property.bedrooms}
+</span>
+` : ''}
+${property.bathrooms ? `
+<span class="flex items-center">
+<i class="fas fa-bath mr-1"></i>
+${property.bathrooms}
+</span>
+` : ''}
+${property.area ? `
+<span class="flex items-center">
+<i class="fas fa-th-large mr-1"></i>
+${property.area}m²
+</span>
+` : ''}
+${property.parking ? `
+<span class="flex items-center">
+<i class="fas fa-car mr-1"></i>
+${property.parking}
+</span>
+` : ''}
+</div>
+<div class="flex gap-2">
+<button
+onclick="showView(${property.id})"
+class="btn flex-1 bg-gray-100 text-gray-700 px-4 py-2 hover:bg-gray-200"
+>
+<i class="fas fa-eye btn-icon"></i>
+Ver Ficha
+</button>
+<button
+onclick="shareProperty(${property.id})"
+class="btn flex-1 bg-blue-600 text-white px-4 py-2 hover:bg-blue-700"
+>
+<i class="fas fa-share btn-icon"></i>
+Compartilhar
+</button>
+<button
+onclick="deleteProperty(${property.id})"
+class="btn bg-red-100 text-red-600 px-3 py-2 hover:bg-red-200"
+>
+<i class="fas fa-trash"></i>
+</button>
+</div>
+</div>
+</div>
+`).join('');
+}
+// Renderização da visualização do imóvel (versão mobile)
+function renderPropertyView() {
+if (!selectedProperty) return;
+// Preencher título
+document.getElementById('property-title').textContent = selectedProperty.title;
+// Preencher preço
+document.getElementById('property-price-badge').textContent = selectedProperty.price;
+// Preencher carrossel de imagens
+const container = document.getElementById('property-image-container');
+container.innerHTML = '';
+if (selectedProperty.images && selectedProperty.images.length > 0) {
+selectedProperty.images.forEach(image => {
+const img = document.createElement('img');
+img.src = image;
+img.alt = selectedProperty.title;
+img.className = 'property-sheet-image';
+container.appendChild(img);
+});
+// Adicionar indicadores (dots)
+const dotsContainer = document.getElementById('property-dots');
+dotsContainer.innerHTML = '';
+selectedProperty.images.forEach((_, index) => {
+const dot = document.createElement('div');
+dot.className = 'property-sheet-dot';
+if (index === 0) dot.classList.add('active');
+dot.addEventListener('click', () => goToImage(index));
+dotsContainer.appendChild(dot);
+});
+// Adicionar miniaturas
+const thumbnailsContainer = document.getElementById('property-thumbnails');
+thumbnailsContainer.innerHTML = '';
+selectedProperty.images.forEach((image, index) => {
+const thumbnail = document.createElement('div');
+thumbnail.className = 'property-sheet-thumbnail';
+if (index === 0) thumbnail.classList.add('active');
+const img = document.createElement('img');
+img.src = image;
+img.alt = `Miniatura ${index + 1}`;
+img.addEventListener('click', () => goToImage(index));
+thumbnail.appendChild(img);
+thumbnailsContainer.appendChild(thumbnail);
+});
+// Configurar botões de navegação
+document.getElementById('prev-btn').addEventListener('click', () => {
+prevImage();
+restartAutoSlide();
+});
+document.getElementById('next-btn').addEventListener('click', () => {
+nextImage();
+restartAutoSlide();
+});
+} else {
+// Se não há imagens, mostrar uma imagem padrão
+const img = document.createElement('img');
+img.src = 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800';
+img.alt = selectedProperty.title;
+img.className = 'property-sheet-image';
+container.appendChild(img);
+// Limpar indicadores e miniaturas
+document.getElementById('property-dots').innerHTML = '';
+document.getElementById('property-thumbnails').innerHTML = '';
+}
+// Preencher endereço
+const addressElement = document.getElementById('property-address');
+if (selectedProperty.address) {
+addressElement.classList.remove('hidden');
+addressElement.querySelector('span').textContent = selectedProperty.address;
+} else {
+addressElement.classList.add('hidden');
+}
+// Preencher detalhes
+const detailsElement = document.getElementById('property-details');
+detailsElement.innerHTML = '';
+if (selectedProperty.bedrooms) {
+detailsElement.innerHTML += `
+<div class="property-sheet-detail">
+<i class="fas fa-bed property-sheet-detail-icon"></i>
+<div class="property-sheet-detail-value">${selectedProperty.bedrooms}</div>
+<div class="property-sheet-detail-label">Dormitórios</div>
+</div>
+`;
+}
+if (selectedProperty.bathrooms) {
+detailsElement.innerHTML += `
+<div class="property-sheet-detail">
+<i class="fas fa-bath property-sheet-detail-icon"></i>
+<div class="property-sheet-detail-value">${selectedProperty.bathrooms}</div>
+<div class="property-sheet-detail-label">Banheiros</div>
+</div>
+`;
+}
+if (selectedProperty.area) {
+detailsElement.innerHTML += `
+<div class="property-sheet-detail">
+<i class="fas fa-th-large property-sheet-detail-icon"></i>
+<div class="property-sheet-detail-value">${selectedProperty.area}</div>
+<div class="property-sheet-detail-label">m²</div>
+</div>
+`;
+}
+if (selectedProperty.parking) {
+detailsElement.innerHTML += `
+<div class="property-sheet-detail">
+<i class="fas fa-car property-sheet-detail-icon"></i>
+<div class="property-sheet-detail-value">${selectedProperty.parking}</div>
+<div class="property-sheet-detail-label">Vagas</div>
+</div>
+`;
+}
+// Preencher descrição
+const descriptionElement = document.getElementById('property-description');
+if (selectedProperty.description) {
+descriptionElement.classList.remove('hidden');
+descriptionElement.querySelector('p').textContent = selectedProperty.description;
+} else {
+descriptionElement.classList.add('hidden');
+}
+// Preencher características
+const featuresElement = document.getElementById('property-features');
+if (selectedProperty.features && selectedProperty.features.length > 0) {
+featuresElement.classList.remove('hidden');
+featuresElement.querySelector('.property-sheet-features').innerHTML = selectedProperty.features.map(feature => `
+<span class="property-sheet-feature">${feature}</span>
+`).join('');
+} else {
+featuresElement.classList.add('hidden');
+}
+}
+// Funções do formulário
+function resetForm() {
+formData = {
+title: '',
+price: '',
+address: '',
+bedrooms: '',
+bathrooms: '',
+area: '',
+parking: '',
+description: '',
+features: [],
+images: []
+};
+uploadedImages = [];
+// Limpar campos do formulário
+document.getElementById('form-title').value = '';
+document.getElementById('form-price').value = '';
+document.getElementById('form-address').value = '';
+document.getElementById('form-bedrooms').value = '';
+document.getElementById('form-bathrooms').value = '';
+document.getElementById('form-area').value = '';
+document.getElementById('form-parking').value = '';
+document.getElementById('form-description').value = '';
+document.getElementById('form-new-feature').value = '';
+document.getElementById('form-images-upload').value = '';
+// Limpar listas
+document.getElementById('features-list').innerHTML = '';
+document.getElementById('images-grid').innerHTML = '';
+// Resetar progresso
+document.getElementById('progress-container').style.display = 'none';
+document.getElementById('progress-fill').style.width = '0%';
+}
+function addFeature() {
+const input = document.getElementById('form-new-feature');
+const feature = input.value.trim();
+if (feature) {
+formData.features.push(feature);
+input.value = '';
+renderFeatures();
+}
+}
+function removeFeature(index) {
+formData.features.splice(index, 1);
+renderFeatures();
+}
+function renderFeatures() {
+const featuresList = document.getElementById('features-list');
+featuresList.innerHTML = formData.features.map((feature, index) => `
+<span class="feature-tag">
+${feature}
+<button
+onclick="removeFeature(${index})"
+>
+×
+</button>
+</span>
+`).join('');
+}
+// Função para upload de imagens com progresso
+async function uploadImages(files) {
+const uploadedUrls = [];
+const totalFiles = files.length;
+let uploadedCount = 0;
+// Mostrar barra de progresso
+const progressContainer = document.getElementById('progress-container');
+const progressFill = document.getElementById('progress-fill');
+const progressText = document.getElementById('progress-text');
+progressContainer.style.display = 'block';
+progressText.textContent = `Enviando 0 de ${totalFiles} imagens...`;
+for (const file of files) {
+// Validar tamanho do arquivo (5MB)
+if (file.size > 5 * 1024 * 1024) {
+alert(`O arquivo ${file.name} é muito grande. O tamanho máximo é 5MB.`);
+continue;
+}
+const fileName = `${Date.now()}_${file.name}`;
+const { data, error } = await supabase.storage
+.from('property-images')
+.upload(fileName, file);
+if (error) {
+console.error('Erro ao fazer upload:', error);
+continue;
+}
+// Obter URL pública
+const { data: { publicUrl } } = supabase.storage
+.from('property-images')
+.getPublicUrl(fileName);
+uploadedUrls.push(publicUrl);
+uploadedCount++;
+// Atualizar progresso
+const progress = (uploadedCount / totalFiles) * 100;
+progressFill.style.width = `${progress}%`;
+progressText.textContent = `Enviando ${uploadedCount} de ${totalFiles} imagens...`;
+}
+// Esconder barra de progresso após 1 segundo
+setTimeout(() => {
+progressContainer.style.display = 'none';
+progressFill.style.width = '0%';
+}, 1000);
+return uploadedUrls;
+}
+// Função para adicionar imagem à pré-visualização
+function addImagePreview(file, url) {
+const imagesGrid = document.getElementById('images-grid');
+const imageContainer = document.createElement('div');
+imageContainer.className = 'image-preview-container';
+const img = document.createElement('img');
+img.src = url;
+img.alt = file.name;
+const removeBtn = document.createElement('button');
+removeBtn.className = 'image-remove-btn';
+removeBtn.innerHTML = '<i class="fas fa-times"></i>';
+removeBtn.onclick = function() {
+// Remover da lista de imagens
+const index = uploadedImages.findIndex(img => img.file === file);
+if (index > -1) {
+uploadedImages.splice(index, 1);
+}
+// Remover do DOM
+imageContainer.remove();
+};
+const nameDiv = document.createElement('div');
+nameDiv.className = 'image-name';
+nameDiv.textContent = file.name;
+imageContainer.appendChild(img);
+imageContainer.appendChild(removeBtn);
+imageContainer.appendChild(nameDiv);
+imagesGrid.appendChild(imageContainer);
+// Adicionar à lista de imagens
+uploadedImages.push({ file, url });
+}
+// Função para renderizar as imagens
+function renderImages() {
+const imagesGrid = document.getElementById('images-grid');
+imagesGrid.innerHTML = '';
+uploadedImages.forEach(({ file, url }) => {
+addImagePreview(file, url);
+});
+}
+// Função modificada para salvar no Supabase
+async function saveProperty() {
+// Coletar dados do formulário
+formData.title = document.getElementById('form-title').value;
+formData.price = document.getElementById('form-price').value;
+formData.address = document.getElementById('form-address').value;
+formData.bedrooms = document.getElementById('form-bedrooms').value;
+formData.bathrooms = document.getElementById('form-bathrooms').value;
+formData.area = document.getElementById('form-area').value;
+formData.parking = document.getElementById('form-parking').value;
+formData.description = document.getElementById('form-description').value;
+// Validar campos obrigatórios
+if (!formData.title || !formData.price) {
+alert('Preencha pelo menos o título e o preço');
+return;
+}
+try {
+console.log('Salvando imóvel no Supabase...');
+// Processar upload de imagens
+const files = document.getElementById('form-images-upload').files;
+if (files.length > 0) {
+formData.images = await uploadImages(files);
+} else {
+formData.images = [];
+}
+const { data, error } = await supabase
+.from('properties')
+.insert([{
+title: formData.title,
+price: formData.price,
+address: formData.address,
+bedrooms: formData.bedrooms ? parseInt(formData.bedrooms) : null,
+bathrooms: formData.bathrooms ? parseInt(formData.bathrooms) : null,
+area: formData.area ? parseInt(formData.area) : null,
+parking: formData.parking ? parseInt(formData.parking) : null,
+description: formData.description,
+features: JSON.stringify(formData.features),
+images: JSON.stringify(formData.images)
+}])
+.select();
+if (error) {
+console.error('Erro ao salvar imóvel:', error);
+alert('Erro ao salvar imóvel: ' + error.message);
+return;
+}
+console.log('Imóvel salvo com sucesso:', data);
+// Recarregar a lista de imóveis
+await loadProperties();
+showListView();
+} catch (err) {
+console.error('Erro inesperado ao salvar imóvel:', err);
+alert('Erro inesperado ao salvar imóvel: ' + err.message);
+}
+}
+// Função modificada para excluir do Supabase
+async function deleteProperty(id) {
+if (window.confirm('Tem certeza que deseja excluir este imóvel?')) {
+try {
+console.log('Excluindo imóvel do Supabase...');
+const { error } = await supabase
+.from('properties')
+.delete()
+.eq('id', id);
+if (error) {
+console.error('Erro ao excluir imóvel:', error);
+alert('Erro ao excluir imóvel: ' + error.message);
+return;
+}
+console.log('Imóvel excluído com sucesso');
+// Recarregar a lista de imóveis
+await loadProperties();
+} catch (err) {
+console.error('Erro inesperado ao excluir imóvel:', err);
+alert('Erro inesperado ao excluir imóvel: ' + err.message);
+}
+}
+}
+// Função modificada para gerar URLs únicas com parâmetro de compartilhamento
+function shareProperty(id) {
+const property = id ? properties.find(p => p.id === id) : selectedProperty;
+const baseUrl = window.location.origin + window.location.pathname;
+const sharedUrl = `${baseUrl}?shared=true#imovel/${property.id}`;
+if (navigator.clipboard) {
+navigator.clipboard.writeText(sharedUrl).then(() => {
+alert('Link compartilhável copiado para a área de transferência!');
+}).catch(() => {
+alert(`Compartilhe este link: ${sharedUrl}`);
+});
+} else {
+alert(`Compartilhe este link: ${sharedUrl}`);
+}
+}
+// Função modificada para detectar o hash na URL
+function checkUrlHash() {
+const hash = window.location.hash.substring(1); // Remove o #
+if (hash.startsWith('imovel/')) {
+const propertyId = parseInt(hash.split('/')[1]);
+if (!isNaN(propertyId)) {
+// Verificar se é modo compartilhado
+if (isSharedView()) {
+// Modo compartilhado: carregar imóveis e mostrar apenas ele
+if (properties.length === 0) {
+// Se ainda não carregou, carrega e depois mostra
+loadProperties().then(() => {
+showSharedView(propertyId);
+});
+} else {
+showSharedView(propertyId);
+}
+} else {
+// Modo normal: mostrar imóvel dentro da aplicação
+const property = properties.find(p => p.id === propertyId);
+if (property) {
+showView(propertyId);
+} else {
+showListView();
+}
+}
+return;
+}
+}
+// Se não houver hash ou for inválido
+if (isSharedView()) {
+// Se é modo compartilhado mas não tem hash válido, mostrar não encontrado
+showPropertyNotFound();
+} else {
+// Modo normal: mostrar lista
+showListView();
+}
+}
+// Event listeners
+document.addEventListener('DOMContentLoaded', function() {
+// Carregar imóveis do Supabase ao iniciar
+loadProperties();
+// Verificar o hash ao carregar a página
+checkUrlHash();
+// Navegação
+document.getElementById('new-property-btn').addEventListener('click', showCreateView);
+document.getElementById('create-first-property-btn').addEventListener('click', showCreateView);
+document.getElementById('back-to-list-btn').addEventListener('click', showListView);
+// Formulário
+document.getElementById('add-feature-btn').addEventListener('click', addFeature);
+document.getElementById('cancel-btn').addEventListener('click', showListView);
+document.getElementById('save-property-btn').addEventListener('click', saveProperty);
+// Upload de imagens
+const uploadArea = document.getElementById('upload-area');
+const fileInput = document.getElementById('form-images-upload');
+// Clique na área de upload
+uploadArea.addEventListener('click', () => {
+fileInput.click();
+});
+// Drag and drop
+uploadArea.addEventListener('dragover', (e) => {
+e.preventDefault();
+uploadArea.classList.add('dragover');
+});
+uploadArea.addEventListener('dragleave', () => {
+uploadArea.classList.remove('dragover');
+});
+uploadArea.addEventListener('drop', (e) => {
+e.preventDefault();
+uploadArea.classList.remove('dragover');
+const files = e.dataTransfer.files;
+handleFiles(files);
+});
+// Seleção de arquivos
+fileInput.addEventListener('change', (e) => {
+const files = e.target.files;
+handleFiles(files);
+});
+// Função para processar os arquivos selecionados
+function handleFiles(files) {
+for (const file of files) {
+// Validar tipo de arquivo
+if (!file.type.startsWith('image/')) {
+alert(`O arquivo ${file.name} não é uma imagem válida.`);
+continue;
+}
+// Validar tamanho do arquivo (5MB)
+if (file.size > 5 * 1024 * 1024) {
+alert(`O arquivo ${file.name} é muito grande. O tamanho máximo é 5MB.`);
+continue;
+}
+// Criar URL para pré-visualização
+const url = URL.createObjectURL(file);
+addImagePreview(file, url);
+}
+}
+// Compartilhamento
+document.getElementById('share-from-view-btn').addEventListener('click', () => shareProperty());
+// Adicionar característica com Enter
+document.getElementById('form-new-feature').addEventListener('keypress', function(e) {
+if (e.key === 'Enter') {
+addFeature();
+}
+});
+// Adicionar listener para mudanças no hash
+window.addEventListener('hashchange', checkUrlHash);
+});
+</script>
+</body>
+</html>
